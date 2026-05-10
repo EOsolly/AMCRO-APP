@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>서울아산병원 방사선종양학과</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="phone-shell" aria-label="서울아산병원 방사선종양학과 환자 앱">
+      <section class="status-bar" aria-hidden="true">
+        <span>09:41</span>
+        <span>LTE 100%</span>
+      </section>
+
+      <section id="authView" class="screen is-active" aria-labelledby="authTitle">
+        <div class="slogan-hero" aria-labelledby="authTitle">
+          <blockquote>
+            <span id="authTitle">우리의 꿈은</span>
+            <span>당신의 건강입니다</span>
+          </blockquote>
+        </div>
+
+        <div class="department-mark" aria-label="서울아산병원 방사선종양학과 마크">
+          <img src="asan-hospital-mark.jpg" alt="서울아산병원" />
+          <div>
+            <strong>서울아산병원</strong>
+            <span>방사선종양학과</span>
+          </div>
+        </div>
+
+        <div class="photo-card privacy-card">
+          <div>
+            <p class="muted">개인정보 보호</p>
+            <strong>본인 확인 후 정보 열람이 가능합니다.</strong>
+          </div>
+        </div>
+
+        <form id="authForm" class="auth-form">
+          <label>
+            환자번호
+            <input id="patientId" inputmode="numeric" autocomplete="off" value="2301847" />
+          </label>
+          <label>
+            휴대폰 번호
+            <input id="phoneNumber" inputmode="tel" autocomplete="tel" value="010-1234-5678" />
+          </label>
+          <button id="sendCodeBtn" class="secondary" type="button">인증번호 문자 받기</button>
+
+          <div id="codeArea" class="code-area" hidden>
+            <label>
+              인증번호
+              <input id="smsCode" inputmode="numeric" autocomplete="one-time-code" placeholder="6자리 입력" />
+            </label>
+            <p class="hint">프로토타입 인증번호: <strong>482913</strong></p>
+          </div>
+
+          <button class="primary" type="submit">내 정보 열람하기</button>
+          <p id="authMessage" class="message" role="status"></p>
+        </form>
+      </section>
+
+      <section id="checkModal" class="modal-backdrop" aria-labelledby="checkTitle" aria-modal="true" role="dialog" hidden>
+        <div class="modal-panel">
+          <div class="section-title">
+            <h3 id="checkTitle">SGRT 동의 여부<br />및 치료 희망 시간조사</h3>
+            <span id="checkModeLabel">최초 1회</span>
+          </div>
+          <form id="checkForm" class="check-form">
+            <fieldset>
+              <legend>1. SGRT 동의 여부</legend>
+              <label class="choice">
+                <input type="radio" name="sgrtConsent" value="동의" required />
+                <span>동의</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="sgrtConsent" value="비동의" required />
+                <span>비동의</span>
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>2. 선호하는 치료 시간대</legend>
+              <p class="hint emphasis">원하는 시간이 바로 배정되지 않을 수 있음을 양해 바랍니다.</p>
+              <div class="time-options">
+                <label class="choice">
+                  <input type="radio" name="preferredTime" value="오전 0730~0930" required />
+                  <span>오전 0730~0930</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="preferredTime" value="오전 0930~1130" required />
+                  <span>오전 0930~1130</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="preferredTime" value="오후 1300~1530" required />
+                  <span>오후 1300~1530</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="preferredTime" value="오후 1530~1820" required />
+                  <span>오후 1530~1820</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="preferredTime" value="야간 1920~2100" required />
+                  <span>야간 1920~2100</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="preferredTime" value="야간 2100~2320" required />
+                  <span>야간 2100~2320</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <button id="checkSubmitBtn" class="primary" type="submit">저장하고 내 정보 보기</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="costModal" class="modal-backdrop" aria-labelledby="costTitle" aria-modal="true" role="dialog" hidden>
+        <div class="modal-panel compact">
+          <h3 id="costTitle">추가 비용 안내</h3>
+          <p class="modal-copy">
+            비동의 -&gt; 동의로 변경할 경우
+            <strong>추가 계획 비용 및 일정 변경이 발생</strong>할 수 있습니다.
+          </p>
+          <div class="modal-actions">
+            <button id="cancelCostBtn" class="secondary" type="button">취소</button>
+            <button id="confirmCostBtn" class="primary" type="button">확인 후 저장</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="timeChangeModal" class="modal-backdrop" aria-labelledby="timeChangeTitle" aria-modal="true" role="dialog" hidden>
+        <div class="modal-panel compact">
+          <h3 id="timeChangeTitle">치료 희망 시간 변경 안내</h3>
+          <p class="modal-copy">
+            선호 치료시간대 변경 시 변경 시간 반영에 <strong>상당 시간이 소요될 수 있음</strong>을 양지해 주시기 바랍니다.
+          </p>
+          <div class="modal-actions">
+            <button id="cancelTimeChangeBtn" class="secondary" type="button">취소</button>
+            <button id="confirmTimeChangeBtn" class="primary" type="button">확인 후 저장</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboardView" class="screen dashboard" aria-labelledby="dashboardTitle">
+        <header class="patient-header">
+          <div class="face-photo small" role="img" aria-label="환자 얼굴사진">
+            <div class="face-hair"></div>
+            <div class="face-head"></div>
+            <div class="face-body"></div>
+          </div>
+          <div>
+            <p class="eyebrow">환자번호 2301847</p>
+            <h2 id="dashboardTitle">김하윤 님</h2>
+            <p class="muted">본인 인증 완료</p>
+          </div>
+          <button id="lockBtn" class="icon-button" type="button" aria-label="잠금">잠금</button>
+        </header>
+
+        <section class="treatment-card" aria-labelledby="treatmentTitle">
+          <div class="section-title">
+            <h3 id="treatmentTitle">현재 방사선 치료</h3>
+            <span class="pill">진행중</span>
+          </div>
+          <div class="progress-ring" aria-label="총 25회 중 12회 완료">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="track" cx="60" cy="60" r="52"></circle>
+              <circle class="fill" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div>
+              <strong>12 / 25회</strong>
+              <span>48% 완료</span>
+            </div>
+          </div>
+          <div class="dose-grid">
+            <div>
+              <span>총 선량</span>
+              <strong>60 Gy</strong>
+            </div>
+            <div>
+              <span>Rad 표기</span>
+              <strong>6,000 Rad</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="preference-panel" aria-labelledby="preferenceTitle">
+          <div class="section-title">
+            <h3 id="preferenceTitle">SGRT 동의 여부<br />및 치료 희망 시간조사</h3>
+            <span id="checkStatusBadge">저장됨</span>
+          </div>
+          <div class="preference-grid">
+            <div>
+              <span>SGRT 동의 여부</span>
+              <strong id="sgrtConsentView">-</strong>
+            </div>
+            <div>
+              <span>선호 치료 시간대</span>
+              <strong id="preferredTimeView">-</strong>
+            </div>
+          </div>
+          <p class="hint">선호 시간대는 치료실 상황에 따라 조정될 수 있습니다.</p>
+          <p id="checkEditStatus" class="edit-status"></p>
+          <button id="editChecksBtn" class="secondary edit-checks" type="button">조사 내용 수정</button>
+        </section>
+
+        <section class="comment-panel" aria-labelledby="commentTitle">
+          <div class="section-title">
+            <h3 id="commentTitle">담당 교수님 코멘트</h3>
+            <span>김연주 교수</span>
+          </div>
+          <p id="doctorComment">
+            치료는 계획대로 잘 진행되고 있습니다. 피부가 따갑거나 피로감이 심해지면
+            다음 내원 때 기다리지 말고 치료실에 먼저 알려주세요.
+          </p>
+          <button id="staffModeBtn" class="staff-button" type="button">의료진 코멘트 관리</button>
+          <div id="staffAuth" class="staff-auth" hidden>
+            <label>
+              의료진 확인번호
+              <input id="staffCode" inputmode="numeric" autocomplete="off" placeholder="확인번호 입력" />
+            </label>
+            <button id="staffUnlockBtn" class="secondary" type="button">입력란 열기</button>
+            <p id="staffMessage" class="message" role="status"></p>
+          </div>
+          <div id="doctorEditor" class="doctor-editor" hidden>
+            <label>
+              김연주 교수님 입력란
+              <textarea id="commentInput" rows="3">치료는 계획대로 잘 진행되고 있습니다. 피부가 따갑거나 피로감이 심해지면 다음 내원 때 기다리지 말고 치료실에 먼저 알려주세요.</textarea>
+            </label>
+            <button id="saveCommentBtn" class="secondary" type="button">코멘트 저장</button>
+          </div>
+        </section>
+
+        <section class="info-panel" aria-labelledby="infoTitle">
+          <div class="section-title">
+            <h3 id="infoTitle">치료 중 자주 묻는 질문</h3>
+            <span>간단 안내</span>
+          </div>
+          <div class="faq-list">
+            <details open>
+              <summary>피부 부작용은 어떻게 관리하나요?</summary>
+              <p>치료 부위를 문지르지 말고, 처방받은 보습제를 얇게 바릅니다. 발적, 물집, 진물이 있으면 의료진에게 바로 알려주세요.</p>
+            </details>
+            <details>
+              <summary>냉찜질은 해도 되나요?</summary>
+              <p>차가운 팩을 수건으로 감싸 10분 이내로 짧게 적용합니다. 얼음을 직접 피부에 대거나 오래 누르는 것은 피해주세요.</p>
+            </details>
+            <details>
+              <summary>치료 당일 샤워가 가능한가요?</summary>
+              <p>치료 부위 표식은 지워지지 않게 주의해 주시고, 표식에 물이 닿지 않도록 관리하여 주시기 바랍니다.</p>
+              <p>SGRT를 이용하는 경우, 샤워에 제한은 없으나 피부에 자극이 될 수 있는 행동은 조심해주세요. 사우나, 찜질방 등 뜨거운 물을 이용한 샤워는 피하는 것이 좋습니다.</p>
+            </details>
+            <details>
+              <summary>피로감이 심할 때는 어떻게 하나요?</summary>
+              <p>수면과 식사를 규칙적으로 유지하고 짧은 산책 정도의 가벼운 활동을 권합니다. 갑작스러운 호흡곤란이나 고열 발생 시 응급실로 내원해주세요.</p>
+            </details>
+            <details>
+              <summary>바로 병원에 연락해야 하는 경우는?</summary>
+              <p>고열, 심한 통증, 출혈, 호흡곤란이 갑자기 심해지는 경우에는 치료 일정과 관계없이 병원에 연락하세요. 1688-7575</p>
+            </details>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
